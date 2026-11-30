@@ -45,16 +45,16 @@
 (define-public vscode
   (package
     (name "vscode")
-    (version "1.146.0-1794340865")
+    (version "1.148.0-1795526052")
     (source (origin
       (method url-fetch)
       (uri (string-append
         "https://vscode.download.prss.microsoft.com/dbazure/download/stable/"
-        "69047191fc427f2f92828279aae1d90d8eeda7ab"
+        "661626d0e72f97806550790a98fb87116c9db825"
         "/code_"
         version
         "_amd64.deb"))
-      (sha256 (base32 "14l92k6ywhjjd5cljxcky4l9fps0m1nj3qkzh1bb4q0sy7vnadgq"))))
+      (sha256 (base32 "04ym7ya869sngzppp7jwmcba3fri5wi6b8q86pwq6yz1cl2w2cys"))))
     (supported-systems '("x86_64-linux"))
     (build-system chromium-binary-build-system)
     (arguments (list
