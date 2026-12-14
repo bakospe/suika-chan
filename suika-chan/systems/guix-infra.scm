@@ -16,6 +16,7 @@
   #:use-module (gnu packages tls)
   #:use-module (gnu packages tmux)
   #:use-module (gnu packages version-control)
+  #:use-module (gnu services networking)
   #:use-module (gnu services shepherd)
   #:use-module (gnu services ssh)
   #:use-module (gnu machine hetzner)
@@ -61,6 +62,7 @@
         tmux
         (operating-system-packages base-operating-system)))
       (services (cons*
+        (service ntp-service-type)
         (service docker-binary-service-type)
         (simple-service 'my-base-service shepherd-root-service-type (list
           (shepherd-service
