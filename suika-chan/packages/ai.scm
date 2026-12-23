@@ -10,14 +10,14 @@
 (define-public opencode
   (package
     (name "opencode")
-    (version "2.4.3")
+    (version "2.6.7")
     (source (origin
       (method url-fetch)
       (uri (string-append
         "https://github.com/anomalyco/opencode/releases/download/v"
         version
         "/opencode-linux-x64.tar.gz"))
-      (sha256 (base32 "1mrmfm798i40yfnf4rbm21n7qakifkyj65jdy4xnj02v0pl0kx8v"))))
+      (sha256 (base32 "05vjm25hnx5ydnsz11h2zma55v3zcckq52d1wc9aqq0j3vrsi32j"))))
     (supported-systems '("x86_64-linux"))
     (build-system trivial-build-system)
     (arguments (list
