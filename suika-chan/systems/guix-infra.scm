@@ -166,4 +166,16 @@
     (packages (cons
       python-wrapper
       (operating-system-packages devcontainer-operating-system)))))
+(define-public (bake-in-ssh-key base-operating-system)
+  (let ((key (local-file (or (getenv "SSH_PUBKEY_FILEPATH") "./id_ed25519.pub"))))
+    (operating-system
+      (inherit base-operating-system)
+      (services
+        (modify-services (operating-system-user-services base-operating-system)
+          (openssh-service-type config => (openssh-configuration
+            (inherit config)
+            (authorized-keys (cons*
+              (list "root" key)
+              (list "app" key)
+              (openssh-configuration-authorized-keys config))))))))))
 
