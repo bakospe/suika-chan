@@ -29,4 +29,34 @@
     (synopsis "Guix-infra")
     (description "CI/CD Guix scripts.")
     (license license:agpl3)))
+(define-public second-guix
+  (package
+    (name "second-guix")
+    (version "0.0.1")
+    (source (origin
+      (method git-fetch)
+      (uri (git-reference
+        (url "https://github.com/bakospe/second-guix.git")
+        (commit version)))
+      (sha256 (base32 "1zh3vrnx67hbmir4i8d6021ychw6lqyscg2rb563f0n1zddfqmwh"))))
+    (build-system trivial-build-system)
+    (arguments (list
+      #:modules '((guix build utils))
+      #:builder #~(begin
+        (use-modules (guix build utils))
+        (let* (
+          (source (assoc-ref %build-inputs "source"))
+          (out (assoc-ref %outputs "out"))
+          (src (string-append source "/src"))
+          (share (string-append out "/usr/share/second-guix"))
+          (bin (string-append out "/bin")))
+          (copy-recursively src share)
+          (mkdir-p bin)
+          (symlink
+            (string-append share "/second-guix.sh")
+            (string-append bin "/second-guix"))))))
+    (home-page "https://github.com/bakospe/second-guix")
+    (synopsis "Second Guix")
+    (description "Run Guix with a separate, isolated state.")
+    (license license:gpl3)))
 
