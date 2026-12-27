@@ -58,6 +58,7 @@
         nano
         pigz
         rsync
+        second-guix
         stow
         tmux
         (operating-system-packages base-operating-system)))
