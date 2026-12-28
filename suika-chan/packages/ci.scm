@@ -32,13 +32,13 @@
 (define-public second-guix
   (package
     (name "second-guix")
-    (version "0.0.2")
+    (version "0.0.3")
     (source (origin
       (method git-fetch)
       (uri (git-reference
         (url "https://github.com/bakospe/second-guix.git")
         (commit version)))
-      (sha256 (base32 "05pqsqzdp6mb9rdf6c9x91v655cb9x8icbpv43n4h458d5yqs9ad"))))
+      (sha256 (base32 "1an4wzh5i85x7f6dl7lxz39azqxq4fvqgwif7brxx7qsvxl59bbl"))))
     (build-system trivial-build-system)
     (arguments (list
       #:modules '((guix build utils))
