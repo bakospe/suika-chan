@@ -7,13 +7,13 @@
 (define-public guix-infra
   (package
     (name "guix-infra")
-    (version "0.0.17")
+    (version "0.0.18")
     (source (origin
       (method git-fetch)
       (uri (git-reference
         (url "https://github.com/bakospe/guix-infra.git")
         (commit version)))
-      (sha256 (base32 "0s27gzwnx6zxz5anm1w4szsbva1w4r98kqmrcqri5gpn4b229g71"))))
+      (sha256 (base32 "0czhg51brbapksv5qwxsj9vvwmwfbwyq7n5x3kvwv50mdbykn0zl"))))
     (build-system trivial-build-system)
     (arguments (list
       #:modules '((guix build utils))
