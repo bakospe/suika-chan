@@ -1,4 +1,5 @@
 (define-module (suika-chan packages admin)
+  #:use-module (gnu packages bash)
   #:use-module (gnu packages check)
   #:use-module (gnu packages linux)
   #:use-module (gnu packages ncurses)
@@ -26,6 +27,12 @@
         "-DBUILD_TESTING=ON"
         "-DNVTOP_BUILD_LAYOUT_PREVIEW=ON")
       #:phases #~(modify-phases %standard-phases
+        (add-after 'unpack 'patch-shell-paths
+          (lambda* (#:key inputs #:allow-other-keys)
+            (substitute*
+              '("src/aggregator_source.cpp"
+                "tests/processInfoTests.cpp")
+              (("/bin/sh") (search-input-file inputs "bin/sh")))))
         (add-after 'unpack 'patch-libdrm-paths
           (lambda* (#:key inputs #:allow-other-keys)
             (substitute*
@@ -40,6 +47,7 @@
                   (assoc-ref inputs "libdrm")
                   "/lib/libdrm.so.2\""))))))))
     (native-inputs (list
+      bash-minimal
       googletest
       procps
       python))
