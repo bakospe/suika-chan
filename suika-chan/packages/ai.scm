@@ -80,4 +80,41 @@
     (synopsis "Claude Code: Anthropic's agentic coding tool")
     (description "Claude Code is an agentic coding tool that lives in your terminal, understands your codebase, and helps you code faster.")
     (license #f)))
+(define-public codex
+  (package
+    (name "codex")
+    (version "0.180.0")
+    (source (origin
+      (method url-fetch)
+      (uri (string-append
+        "https://github.com/openai/codex/releases/download/rust-v"
+        version
+        "/codex-package-x86_64-unknown-linux-musl.tar.gz"))
+      (sha256 (base32 "1chcnw8dqcxgpaknnpd2mncx925x1wsxgfv7wwc5lzdbjb1vrf1c"))))
+    (supported-systems '("x86_64-linux"))
+    (build-system trivial-build-system)
+    (arguments (list
+      #:modules '((guix build utils))
+      #:builder #~(begin
+        (use-modules (guix build utils))
+        (let* (
+          (out (assoc-ref %outputs "out"))
+          (target (string-append out "/bin"))
+          (dest (string-append target "/codex"))
+          (bundle (string-append out "/libexec/codex"))
+          (source (assoc-ref %build-inputs "source"))
+          (tar (string-append (assoc-ref %build-inputs "tar") "/bin/tar"))
+          (pigz (string-append (assoc-ref %build-inputs "pigz") "/bin/pigz")))
+          (mkdir-p bundle)
+          (invoke tar "-xf" source "-C" bundle "-I" pigz
+            "--exclude=codex-resources/voice")
+          (mkdir-p target)
+          (symlink (string-append bundle "/bin/codex") dest)))))
+    (native-inputs (list
+      pigz
+      tar))
+    (home-page "https://developers.openai.com/codex/cli/")
+    (synopsis "OpenAI coding agent for the terminal")
+    (description "Codex can edit files, run commands, and review code.")
+    (license license:asl2.0)))
 
