@@ -145,6 +145,7 @@
     (inherit docker-base-operating-system)
     (host-name "devcontainer")
     (packages (cons*
+      codex
       gcc-toolchain
       git
       opencode
